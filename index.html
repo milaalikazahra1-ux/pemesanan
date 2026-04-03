@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemesanan Tiket Wayang Windu</title>
+
+<style>
+:root {
+    --primary: #1b4965;
+    --secondary: #62b6cb;
+    --background: #f0f8ff;
+    --white: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: var(--white);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary);
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 12px;
+}
+
+input, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    margin-top: 20px;
+    background-color: var(--secondary);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: var(--primary);
+}
+
+fieldset {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.inline {
+    width: auto;
+    margin-right: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Form Pemesanan Tiket Wisata Wayang Windu</h1>
+
+<form id="formPemesanan">
+
+<label>Nama Lengkap</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Jumlah Tiket (1-10)</label>
+<input type="number" min="1" max="10" required>
+
+<fieldset>
+<legend>Metode Pembayaran</legend>
+<input class="inline" type="radio" name="bayar" required> Full Payment<br>
+<input class="inline" type="radio" name="bayar"> DP 50%
+</fieldset>
+
+<fieldset>
+<legend>Fasilitas Ekstra</legend>
+<input class="inline" type="checkbox"> Asuransi<br>
+<input class="inline" type="checkbox"> Sewa Kamera<br>
+<input class="inline" type="checkbox"> Paket Makan
+</fieldset>
+
+<label>Upload KTP / Paspor</label>
+<input type="file" required>
+
+<button type="submit">Pesan Tiket</button>
+
+</form>
+</div>
+
+<script>
+document.getElementById("formPemesanan").addEventListener("submit", function(e){
+    e.preventDefault();
+    alert("Pemesanan berhasil dikirim!");
+});
+</script>
+
+</body>
+</html>
